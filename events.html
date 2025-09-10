@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lowestoft Lions Club - Events</title>
+    <link rel="shortcut icon" href="https://www.lionsclubs.org/resources/favicon/favicon-96x96.png" type="image/x-icon">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <style>
+        /* --- General & Shared Styles (Copied from index.html) --- */
+        :root {
+            --lions-blue: #000000;
+            --lions-yellow: #ffc107;
+            --lions-darkblue: #0056b3;
+            --text-color-dark: #343a40;
+            --text-color-light: #f8f9fa;
+            --light-bg: #e9ecef;
+            --white: #fff;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            color: var(--text-color-dark);
+            background-color: var(--white);
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1.5em 0;
+        }
+
+        .main-header {
+            background-color: transparent;
+            padding: 10px 0;
+            position: absolute;
+            width: 100%;
+            top: 0;
+            left: 0;
+            z-index: 100;
+        }
+
+        .main-header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-img {
+            height: 80px;
+            width: auto;
+            display: block;
+        }
+
+        .nav-menu {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: none;
+            position: absolute;
+            top: 100px;
+            left: 0;
+            width: 100%;
+            background-color: var(--lions-darkblue);
+            text-align: center;
+            z-index: 1000;
+        }
+
+        .nav-menu.active {
+            display: block;
+        }
+
+        .nav-menu li a {
+            display: block;
+            padding: 1em;
+            text-decoration: none;
+            color: var(--text-color-light);
+            font-size: 1.1em;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            transition: background-color 0.3s ease;
+        }
+
+        .nav-menu li a:hover {
+            background-color: rgba(255,255,255,0.2);
+        }
+
+        .menu-toggle {
+            display: block;
+            font-size: 2em;
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--white);
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+        }
+
+        .hero-section {
+            text-align: center;
+            padding: 12em 1em 6em;
+            background: url('images/header.png') no-repeat center center/cover;
+            color: var(--text-color-light);
+            text-shadow: 2px 2px 6px rgba(0,0,0,0.7);
+            position: relative;
+            min-height: 250px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.4);
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+        }
+
+        .hero-content h1 {
+            font-size: 2.8em;
+            margin-bottom: 0.5em;
+            color: var(--lions-yellow);
+        }
+
+        footer {
+            background-color: var(--lions-darkblue);
+            color: var(--text-color-light);
+            text-align: center;
+            padding: 2.5em 1em;
+            font-size: 0.9em;
+        }
+
+        footer p {
+            margin: 0.5em 0;
+        }
+        
+        .social-icons {
+            margin-top: 1.5em;
+            font-size: 1.8em;
+        }
+
+        .social-icons a {
+            color: var(--white);
+            margin: 0 0.5em;
+            transition: color 0.3s ease, transform 0.2s ease;
+        }
+
+        .social-icons a:hover {
+            color: var(--lions-yellow);
+            transform: scale(1.1);
+        }
+
+        /* --- New Events Page Styles --- */
+        .events-section {
+            padding: 3.5em 0;
+        }
+
+        h2 {
+            font-size: 2.4em;
+            text-align: center;
+            margin-bottom: 1em;
+            color: var(--lions-darkblue);
+        }
+        
+        .events-grid {
+            display: grid;
+            grid-template-columns: 1fr; /* Single column on mobile */
+            gap: 2em;
+            margin-top: 2em;
+        }
+
+        .event-card {
+            background-color: var(--light-bg);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            text-align: center;
+            padding-bottom: 2em; /* Ensure padding at the bottom for content */
+        }
+        
+        .event-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.12);
+        }
+        
+        .event-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            display: block;
+        }
+        
+        .event-content {
+            padding: 1.5em;
+        }
+        
+        .event-date {
+            font-size: 1.1em;
+            font-weight: bold;
+            color: var(--lions-darkblue);
+            margin-bottom: 0.5em;
+        }
+        
+        .event-content h3 {
+            font-size: 1.8em;
+            margin-top: 0;
+            margin-bottom: 0.5em;
+            color: var(--lions-blue);
+        }
+        
+        .event-content p {
+            font-size: 1em;
+            margin-bottom: 1em;
+            color: var(--text-color-dark);
+        }
+        
+        /* Two-column layout for desktop */
+        @media (min-width: 768px) {
+            .main-header {
+                background-color: transparent;
+                position: absolute;
+                box-shadow: none;
+            }
+
+            .main-header .container {
+                justify-content: flex-start;
+            }
+            
+            .logo-img {
+                margin-right: 3em;
+            }
+
+            .nav-menu {
+                display: flex;
+                position: static;
+                width: auto;
+                background-color: transparent;
+            }
+
+            .nav-menu li a {
+                padding: 0.7em 1.4em;
+                border-bottom: none;
+                color: var(--text-color-light);
+                font-size: 1em;
+                background-color: transparent;
+                border-radius: 5px;
+            }
+
+            .nav-menu li a:hover {
+                background-color: rgba(255,255,255,0.15);
+            }
+
+            .menu-toggle {
+                display: none;
+            }
+            
+            .hero-content h1 {
+                font-size: 4em;
+            }
+            
+            .events-grid {
+                grid-template-columns: repeat(2, 1fr); /* Two columns on desktop */
+            }
+        }
+        
+        @media (min-width: 1024px) {
+            .events-grid {
+                grid-template-columns: repeat(3, 1fr); /* Three columns on larger desktops */
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <img src="images/lowestoft-lions-logo.png" alt="Lowestoft Lions Club Logo" class="logo-img">
+            </a>
+            <nav class="main-nav">
+                <button class="menu-toggle" aria-label="Toggle navigation">&#9776;</button>
+                <ul class="nav-menu">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+					<li><a href="events.html">Events</a></li>
+                    <li><a href="join.html">How to Join</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero-section">
+            <div class="hero-content">
+                <h1>Our Events</h1>
+            </div>
+        </section>
+
+        <section class="events-section" style="background-color: var(--white);">
+            <div class="container">
+                <h2>Upcoming Events</h2>
+                <div class="events-grid">
+                    <div class="event-card">
+                        <img src="https://via.placeholder.com/600x400?text=Christmas+Fayre" alt="Christmas Fayre" class="event-image">
+                        <div class="event-content">
+                            <div class="event-date">December 10, 2025</div>
+                            <h3>Annual Christmas Fayre</h3>
+                            <p>Join us for our festive Christmas Fayre with local crafts, food stalls, and Santa's Grotto! All proceeds go to local charities.</p>
+                        </div>
+                    </div>
+                    <div class="event-card">
+                        <img src="https://via.placeholder.com/600x400?text=Fun+Run" alt="Charity Fun Run" class="event-image">
+                        <div class="event-content">
+                            <div class="event-date">March 15, 2026</div>
+                            <h3>Lowestoft Fun Run</h3>
+                            <p>Lace up your trainers for our annual Fun Run to raise funds for health initiatives in the community. Suitable for all ages and abilities.</p>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="events-section" style="background-color: var(--light-bg);">
+            <div class="container">
+                <h2>Past Events</h2>
+                <div class="events-grid">
+                    <div class="event-card">
+                        <img src="https://via.placeholder.com/600x400?text=Food+Drive+2025" alt="Food Drive" class="event-image">
+                        <div class="event-content">
+                            <div class="event-date">October 25, 2025</div>
+                            <h3>Community Food Drive</h3>
+                            <p>A huge thank you to everyone who contributed to our food drive. We collected over 500kg of food for local food banks!</p>
+                        </div>
+                    </div>
+                    <div class="event-card">
+                        <img src="https://via.placeholder.com/600x400?text=Litter+Pick+2025" alt="Beach Clean" class="event-image">
+                        <div class="event-content">
+                            <div class="event-date">September 1, 2025</div>
+                            <h3>Beach Clean-up Day</h3>
+                            <p>Our members and volunteers spent the day cleaning up our local beach. It was a great success and a fun day for all.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Lowestoft Lions Club. All Rights Reserved.</p>
+            <p>Part of Lions Clubs International: We Serve!</p>
+            <p>Email: <a href="mailto:contact@lowestoftlions.org.uk" style="color: var(--lions-yellow); text-decoration: none;">contact@lowestoftlions.org.uk</a></p>
+            
+            <div class="social-icons">
+                <a href="https://www.facebook.com/lowestoftlions" target="_blank" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="https://twitter.com/lowestoftlions" target="_blank" aria-label="X"><i class="fab fa-twitter"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const menuToggle = document.querySelector('.menu-toggle');
+            const navMenu = document.querySelector('.nav-menu');
+
+            if (menuToggle && navMenu) {
+                menuToggle.addEventListener('click', () => {
+                    navMenu.classList.toggle('active');
+                    menuToggle.innerHTML = navMenu.classList.contains('active') ? '&times;' : '&#9776;';
+                });
+
+                navMenu.querySelectorAll('a').forEach(link => {
+                    link.addEventListener('click', () => {
+                        if (navMenu.classList.contains('active')) {
+                            navMenu.classList.remove('active');
+                            menuToggle.innerHTML = '&#9776;';
+                        }
+                    });
+                });
+            }
+        });
+    </script>
+</body>
+</html>

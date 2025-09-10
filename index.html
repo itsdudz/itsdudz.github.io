@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lowestoft Lions Club - We Serve!</title>
+    <link rel="shortcut icon" href="https://www.lionsclubs.org/resources/favicon/favicon-96x96.png" type="image/x-icon">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <style>
+        /* --- Mobile-First Styles (Default) --- */
+        :root {
+            --lions-blue: #000000; /* Primary Blue from Lions Int'l (now black) */
+            --lions-yellow: #ffc107; /* Bright Yellow from Lions Int'l */
+            --lions-darkblue: #0056b3; /* Darker blue for hover/accents */
+            --text-color-dark: #343a40; /* Darker text for contrast */
+            --text-color-light: #f8f9fa; /* Light text on dark backgrounds */
+            --light-bg: #e9ecef; /* Light grey background */
+            --white: #fff;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            color: var(--text-color-dark);
+            background-color: var(--white);
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px; /* Limit width on very large screens */
+            margin: 0 auto;
+            padding: 1.5em 0;
+        }
+
+        /* Header & Navigation */
+        .main-header {
+            background-color: transparent; /* Now transparent */
+            padding: 10px 0;
+            position: absolute; /* Positioned to float over content */
+            width: 100%;
+            top: 0;
+            left: 0;
+            z-index: 100;
+        }
+
+        .main-header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-img { /* New class for the logo image */
+            height: 80px; /* Increased size for better visibility */
+            width: auto;
+            display: block; /* Ensures no extra space below */
+        }
+
+        .nav-menu {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: none; /* Hidden by default for mobile */
+            position: absolute;
+            top: 100px; /* Adjusted based on larger logo and header height */
+            left: 0;
+            width: 100%;
+            background-color: var(--lions-darkblue); /* Solid dark background for mobile menu */
+            text-align: center;
+            z-index: 1000;
+        }
+
+        .nav-menu.active {
+            display: block; /* Shown when 'active' class is added by JS */
+        }
+
+        .nav-menu li a {
+            display: block;
+            padding: 1em;
+            text-decoration: none;
+            color: var(--text-color-light);
+            font-size: 1.1em;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            transition: background-color 0.3s ease;
+        }
+
+        .nav-menu li a:hover {
+            background-color: rgba(255,255,255,0.2); /* More visible hover for mobile */
+        }
+
+        .menu-toggle {
+            display: block;
+            font-size: 2em;
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--white); /* Hamburger icon is white */
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.5); /* Shadow for visibility */
+        }
+        
+        /* Hero Section */
+        .hero-section {
+            text-align: center;
+            padding: 12em 1em 6em; /* Increased top padding to accommodate larger logo and space */
+            background: url('images/header.png') no-repeat center center/cover;
+            color: var(--text-color-light);
+            text-shadow: 2px 2px 6px rgba(0,0,0,0.7); /* Stronger shadow for readability */
+            position: relative;
+            min-height: 400px; /* Ensure a decent height for the image even without content */
+            display: flex;
+            flex-direction: column;
+            align-items: center; /* Vertically center content */
+            justify-content: center; /* Horizontally center content */
+        }
+        /* Overlay for better text readability on hero image */
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.4); /* Dark overlay */
+            z-index: 1;
+        }
+        .hero-content {
+            position: relative;
+            z-index: 2; /* Ensure content is above the overlay */
+            text-align: center;
+        }
+
+        .hero-content h1 {
+            font-size: 2.8em;
+            margin-bottom: 0.5em;
+            color: var(--lions-yellow);
+        }
+        
+        .hero-content p {
+            font-size: 1.2em;
+            margin-bottom: 1.5em;
+        }
+
+        /* All CTA Buttons */
+        .cta-button {
+            display: inline-block;
+            padding: 1em 2.5em;
+            text-decoration: none;
+            border-radius: 30px; /* Pill-shaped button */
+            font-weight: bold;
+            font-size: 1.1em;
+            transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.2s ease; /* Added box-shadow transition */
+        }
+
+        /* Button Hover Effect */
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .hero-content .cta-button {
+            background-color: var(--lions-yellow);
+            color: var(--lions-blue);
+        }
+
+        /* General Sections */
+        section {
+            padding: 3.5em 0;
+        }
+
+        h2 {
+            font-size: 2.4em;
+            text-align: center;
+            margin-bottom: 1em;
+            color: var(--lions-darkblue);
+        }
+
+        p {
+            margin-bottom: 1em;
+            font-size: 1.1em;
+            line-height: 1.7;
+        }
+
+        /* --- Carousel Styles --- */
+        .carousel-container {
+            width: 100%;
+            max-width: 800px;
+            margin: 1.5em auto;
+            position: relative;
+            overflow: hidden;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        .carousel-wrapper {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+        }
+        
+        .carousel-slide {
+            min-width: 100%;
+            height: 400px; /* Fixed height for consistent layout */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .carousel-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        /* Carousel Navigation Buttons */
+        .carousel-button {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: rgba(0, 0, 0, 0.5);
+            color: var(--white);
+            border: none;
+            padding: 1em;
+            cursor: pointer;
+            z-index: 10;
+            font-size: 1.5em;
+            transition: background-color 0.3s ease;
+        }
+        
+        .carousel-button:hover {
+            background-color: rgba(0, 0, 0, 0.7);
+        }
+        
+        .carousel-button.prev {
+            left: 10px;
+            border-radius: 0 5px 5px 0;
+        }
+        
+        .carousel-button.next {
+            right: 10px;
+            border-radius: 5px 0 0 5px;
+        }
+
+        /* Our Work / News Cards */
+        .card-grid {
+            display: flex;
+            flex-direction: column; /* Stack vertically on mobile */
+            gap: 1.5em;
+            margin-top: 2em;
+        }
+
+        .card {
+            background-color: var(--white);
+            border: 1px solid var(--light-bg);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.12);
+        }
+
+        .card img {
+            width: 100%;
+            height: 200px; /* Fixed height for consistency */
+            object-fit: cover; /* Ensures image covers area without distortion */
+            display: block;
+        }
+
+        .card-content {
+            padding: 1.5em;
+        }
+
+        .card-content h3 {
+            color: var(--lions-blue);
+            font-size: 1.5em;
+            margin-top: 0;
+            margin-bottom: 0.5em;
+        }
+
+        .card-content p {
+            font-size: 0.95em;
+            margin-bottom: 1em;
+        }
+
+        .card-link {
+            display: inline-block;
+            color: var(--lions-blue);
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.3s ease;
+        }
+
+        .card-link:hover {
+            color: var(--lions-darkblue);
+        }
+
+
+        /* Footer */
+        footer {
+            background-color: var(--lions-darkblue);
+            color: var(--text-color-light);
+            text-align: center;
+            padding: 2.5em 1em;
+            font-size: 0.9em;
+        }
+
+        footer p {
+            margin: 0.5em 0;
+        }
+        
+        .social-icons {
+            margin-top: 1.5em;
+            font-size: 1.8em;
+        }
+
+        .social-icons a {
+            color: var(--white);
+            margin: 0 0.5em;
+            transition: color 0.3s ease, transform 0.2s ease;
+        }
+
+        .social-icons a:hover {
+            color: var(--lions-yellow);
+            transform: scale(1.1);
+        }
+
+        /* --- Tablet & Desktop Styles --- */
+        @media (min-width: 768px) {
+            .main-header {
+                background-color: transparent;
+                position: absolute;
+                box-shadow: none;
+            }
+
+            .main-header .container {
+                justify-content: flex-start;
+            }
+            
+            .logo-img {
+                margin-right: 3em; /* Add some space next to the logo on desktop */
+            }
+
+            .nav-menu {
+                display: flex; /* Show menu as a flex row */
+                position: static;
+                width: auto;
+                background-color: transparent; /* Transparent on desktop */
+            }
+
+            .nav-menu li a {
+                padding: 0.7em 1.4em; /* Increased padding for larger clickable area */
+                border-bottom: none;
+                color: var(--text-color-light); /* Ensure links are light */
+                font-size: 1em;
+                background-color: transparent; /* Ensure no background by default */
+                border-radius: 5px; /* Slightly rounded corners for hover effect */
+            }
+
+            .nav-menu li a:hover {
+                background-color: rgba(255,255,255,0.15); /* More visible subtle hover on desktop */
+            }
+
+            .menu-toggle {
+                display: none; /* Hide hamburger icon on larger screens */
+            }
+            
+            .hero-content h1 {
+                font-size: 4em;
+            }
+            .hero-content p {
+                font-size: 1.5em;
+            }
+
+            .card-grid {
+                flex-direction: row; /* Arrange horizontally on desktop */
+                flex-wrap: wrap; /* Allow cards to wrap to next row */
+                justify-content: center; /* Center cards if not full row */
+            }
+            .card {
+                flex: 1; /* Allows cards to grow/shrink */
+                min-width: 300px; /* Minimum width before wrapping */
+                max-width: 350px; /* Max width to keep them manageable */
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="container">
+            <a href="#" class="logo">
+                <img src="images/lowestoft-lions-logo.png" alt="Lowestoft Lions Club Logo" class="logo-img">
+            </a>
+            <nav class="main-nav">
+                <button class="menu-toggle" aria-label="Toggle navigation">&#9776;</button>
+                <ul class="nav-menu">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+					<li><a href="events.html">Events</a></li>
+                    <li><a href="join.html">How to Join</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero-section">
+            <div class="hero-content">
+                <h1>Welcome to Lowestoft Lions!</h1>
+                <p>We are a dedicated group of volunteers serving our local community.</p>
+            </div>
+        </section>
+
+        <section class="mission-section" style="background-color: var(--light-bg);">
+            <div class="container">
+                <h2>Our Mission</h2>
+                <p> The Lowestoft Lions Club is an active group of volunteers committed to empowering communities and providing support where it's needed most. Our dedicated members work to improve the lives of residents in Lowestoft and surrounding areas through a variety of service projects and fundraising events. From local initiatives to international efforts, we strive to uphold the Lions International motto: "We Serve". We believe in building a brighter future for our town, fostering fellowship and community spirit every step of the way.
+</p> <br>
+
+                <div class="carousel-container">
+                    <div class="carousel-wrapper">
+                        <div class="carousel-slide">
+                            <img src="images/lion.jpg" alt="Lions members at a community event">
+                        </div>
+                        <div class="carousel-slide">
+                            <img src="https://via.placeholder.com/800x400?text=Volunteers+in+Action" alt="Volunteers picking up litter">
+                        </div>
+                        <div class="carousel-slide">
+                            <img src="https://via.placeholder.com/800x400?text=Fundraising+Event" alt="Lions Club fundraising event">
+                        </div>
+                        <div class="carousel-slide">
+                            <img src="https://via.placeholder.com/800x400?text=Lions+serving+the+community" alt="Lions members serving food at an event">
+                        </div>
+                        <div class="carousel-slide">
+                            <img src="https://via.placeholder.com/800x400?text=Youth+Program+Support" alt="Lions members with children at a youth program">
+                        </div>
+                    </div>
+                    <button class="carousel-button prev">&#10094;</button>
+                    <button class="carousel-button next">&#10095;</button>
+                </div>
+                
+            </div>
+        </section>
+
+        <section class="work-section">
+            <div class="container">
+                <h2>What We Do</h2>
+                <p style="text-align: center; margin-bottom: 2em;">Discover our key areas of service in the Lowestoft area.</p>
+                
+                <div class="card-grid">
+                    <div class="card">
+                        <img src="https://via.placeholder.com/400x200?text=Community+Support" alt="Community Support">
+                        <div class="card-content">
+                            <h3>Community Support</h3>
+                            <p>We provide vital assistance to local charities, schools, and individuals facing hardship, ensuring our community thrives.</p>
+                            <a href="#" class="card-link">Learn More &rarr;</a>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <img src="https://via.placeholder.com/400x200?text=Health+Initiatives" alt="Health Initiatives">
+                        <div class="card-content">
+                            <h3>Health Initiatives</h3>
+                            <p>From promoting sight and hearing health to supporting local medical research, we're dedicated to improving well-being.</p>
+                            <a href="#" class="card-link">Learn More &rarr;</a>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <img src="https://via.placeholder.com/400x200?text=Youth+Programs" alt="Youth Programs">
+                        <div class="card-content">
+                            <h3>Youth Programs</h3>
+                            <p>Investing in the next generation through educational support, youth leadership, and recreational activities.</p>
+                            <a href="#" class="card-link">Learn More &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="join-contact-section">
+            <div class="container" style="text-align: center;">
+                <h2>Join Us or Contact Us</h2>
+                <p style="font-size: 1.2em; margin-bottom: 2em;">Ready to make a difference? We welcome new members and appreciate any inquiries.</p>
+                <a href="#" class="cta-button" style="margin-right: 1em; background-color: var(--lions-yellow); color: var(--lions-blue);">Become a Member</a>
+                <a href="#" class="cta-button" style="background-color: var(--lions-blue); color: var(--white);">Send Us a Message</a>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Lowestoft Lions Club. All Rights Reserved.</p>
+            <p>Part of Lions Clubs International: We Serve!</p>
+            <p>Email: <a href="mailto:contact@lowestoftlions.org.uk" style="color: var(--lions-yellow); text-decoration: none;">contact@lowestoftlions.org.uk</a></p>
+            
+            <div class="social-icons">
+                <a href="https://www.facebook.com/lowestoftlions" target="_blank" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="https://twitter.com/lowestoftlions" target="_blank" aria-label="X"><i class="fab fa-twitter"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const menuToggle = document.querySelector('.menu-toggle');
+            const navMenu = document.querySelector('.nav-menu');
+
+            if (menuToggle && navMenu) {
+                menuToggle.addEventListener('click', () => {
+                    navMenu.classList.toggle('active');
+                    menuToggle.innerHTML = navMenu.classList.contains('active') ? '&times;' : '&#9776;';
+                });
+
+                navMenu.querySelectorAll('a').forEach(link => {
+                    link.addEventListener('click', () => {
+                        if (navMenu.classList.contains('active')) {
+                            navMenu.classList.remove('active');
+                            menuToggle.innerHTML = '&#9776;';
+                        }
+                    });
+                });
+            }
+
+            // --- Carousel Script ---
+            const carouselWrapper = document.querySelector('.carousel-wrapper');
+            const prevButton = document.querySelector('.carousel-button.prev');
+            const nextButton = document.querySelector('.carousel-button.next');
+            const slides = document.querySelectorAll('.carousel-slide');
+            const slideCount = slides.length;
+            let currentIndex = 0;
+
+            function updateCarousel() {
+                const newTransform = -currentIndex * 100;
+                carouselWrapper.style.transform = `translateX(${newTransform}%)`;
+            }
+
+            nextButton.addEventListener('click', () => {
+                currentIndex = (currentIndex + 1) % slideCount;
+                updateCarousel();
+            });
+
+            prevButton.addEventListener('click', () => {
+                currentIndex = (currentIndex - 1 + slideCount) % slideCount;
+                updateCarousel();
+            });
+
+            // Auto-play feature
+            setInterval(() => {
+                currentIndex = (currentIndex + 1) % slideCount;
+                updateCarousel();
+            }, 5000); // Change image every 5 seconds
+        });
+    </script>
+</body>
+</html>

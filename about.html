@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lowestoft Lions Club - About Us</title>
+    <link rel="shortcut icon" href="https://www.lionsclubs.org/resources/favicon/favicon-96x96.png" type="image/x-icon">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <style>
+        /* --- General & Shared Styles (Copied from index.html) --- */
+        :root {
+            --lions-blue: #000000;
+            --lions-yellow: #ffc107;
+            --lions-darkblue: #0056b3;
+            --text-color-dark: #343a40;
+            --text-color-light: #f8f9fa;
+            --light-bg: #e9ecef;
+            --white: #fff;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            color: var(--text-color-dark);
+            background-color: var(--white);
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1.5em 0;
+        }
+
+        .main-header {
+            background-color: transparent;
+            padding: 10px 0;
+            position: absolute;
+            width: 100%;
+            top: 0;
+            left: 0;
+            z-index: 100;
+        }
+
+        .main-header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-img {
+            height: 80px;
+            width: auto;
+            display: block;
+        }
+
+        .nav-menu {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: none;
+            position: absolute;
+            top: 100px;
+            left: 0;
+            width: 100%;
+            background-color: var(--lions-darkblue);
+            text-align: center;
+            z-index: 1000;
+        }
+
+        .nav-menu.active {
+            display: block;
+        }
+
+        .nav-menu li a {
+            display: block;
+            padding: 1em;
+            text-decoration: none;
+            color: var(--text-color-light);
+            font-size: 1.1em;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            transition: background-color 0.3s ease;
+        }
+
+        .nav-menu li a:hover {
+            background-color: rgba(255,255,255,0.2);
+        }
+
+        .menu-toggle {
+            display: block;
+            font-size: 2em;
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--white);
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+        }
+
+        .hero-section {
+            text-align: center;
+            padding: 12em 1em 6em;
+            background: url('images/header.png') no-repeat center center/cover;
+            color: var(--text-color-light);
+            text-shadow: 2px 2px 6px rgba(0,0,0,0.7);
+            position: relative;
+            min-height: 250px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.4);
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+        }
+
+        .hero-content h1 {
+            font-size: 2.8em;
+            margin-bottom: 0.5em;
+            color: var(--lions-yellow);
+        }
+
+        footer {
+            background-color: var(--lions-darkblue);
+            color: var(--text-color-light);
+            text-align: center;
+            padding: 2.5em 1em;
+            font-size: 0.9em;
+        }
+
+        footer p {
+            margin: 0.5em 0;
+        }
+        
+        .social-icons {
+            margin-top: 1.5em;
+            font-size: 1.8em;
+        }
+
+        .social-icons a {
+            color: var(--white);
+            margin: 0 0.5em;
+            transition: color 0.3s ease, transform 0.2s ease;
+        }
+
+        .social-icons a:hover {
+            color: var(--lions-yellow);
+            transform: scale(1.1);
+        }
+        
+        /* --- New About Us Page Styles --- */
+        .about-section {
+            padding: 3.5em 0;
+        }
+        
+        .about-content {
+            display: flex;
+            flex-direction: column;
+            gap: 2em;
+            align-items: center;
+        }
+        
+        .president-message {
+            background-color: var(--light-bg);
+            padding: 2em;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .president-photo {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--lions-yellow);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            margin-bottom: 1.5em;
+        }
+
+        .president-message h3 {
+            color: var(--lions-darkblue);
+            font-size: 1.8em;
+            margin: 0;
+        }
+        
+        .president-message p.signature {
+            font-style: italic;
+            font-size: 1.1em;
+            margin-top: 1em;
+        }
+
+        .values-list {
+            list-style: none;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5em;
+        }
+
+        .values-list li {
+            background-color: var(--white);
+            padding: 1.5em;
+            border-left: 5px solid var(--lions-yellow);
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            transition: transform 0.2s ease;
+        }
+
+        .values-list li:hover {
+            transform: translateY(-3px);
+        }
+
+        .values-list h4 {
+            color: var(--lions-blue);
+            font-size: 1.3em;
+            margin-top: 0;
+            margin-bottom: 0.5em;
+        }
+
+        /* Tablet & Desktop Styles */
+        @media (min-width: 768px) {
+            .main-header {
+                background-color: transparent;
+                position: absolute;
+                box-shadow: none;
+            }
+
+            .main-header .container {
+                justify-content: flex-start;
+            }
+            
+            .logo-img {
+                margin-right: 3em;
+            }
+
+            .nav-menu {
+                display: flex;
+                position: static;
+                width: auto;
+                background-color: transparent;
+            }
+
+            .nav-menu li a {
+                padding: 0.7em 1.4em;
+                border-bottom: none;
+                color: var(--text-color-light);
+                font-size: 1em;
+                background-color: transparent;
+                border-radius: 5px;
+            }
+
+            .nav-menu li a:hover {
+                background-color: rgba(255,255,255,0.15);
+            }
+
+            .menu-toggle {
+                display: none;
+            }
+            
+            .hero-content h1 {
+                font-size: 4em;
+            }
+            
+            .about-content {
+                flex-direction: row;
+                text-align: left;
+                align-items: flex-start;
+            }
+            
+            .main-mission-text {
+                flex: 2;
+            }
+            
+            .president-message {
+                flex: 1;
+                margin-left: 2em;
+                align-items: flex-start;
+                text-align: left;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <img src="images/lowestoft-lions-logo.png" alt="Lowestoft Lions Club Logo" class="logo-img">
+            </a>
+            <nav class="main-nav">
+                <button class="menu-toggle" aria-label="Toggle navigation">&#9776;</button>
+                <ul class="nav-menu">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+					<li><a href="events.html">Events</a></li>
+                    <li><a href="join.html">How to Join</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero-section">
+            <div class="hero-content">
+                <h1>About Lowestoft Lions</h1>
+            </div>
+        </section>
+
+        <section class="about-section">
+            <div class="container about-content">
+                <div class="main-mission-text">
+                    <h2>Our Mission and History</h2>
+                    <p>The Lowestoft Lions Club is a local branch of Lions Clubs International, the world's largest service club organization. For over 50 years, we have been a dedicated group of volunteers committed to making a tangible difference in the Lowestoft community.</p>
+                    <p>We work tirelessly to support local charities, schools, and individuals in need. Our projects range from providing essential aid to organizing community-building events. We live by the Lions motto: <strong>"We Serve."</strong></p>
+
+                    <h3>Our Core Values</h3>
+                    <ul class="values-list">
+                        <li>
+                            <h4>Community First</h4>
+                            <p>Our focus is always on the Lowestoft community. We listen to local needs and tailor our efforts to provide the most effective support.</p>
+                        </li>
+                        <li>
+                            <h4>Integrity and Transparency</h4>
+                            <p>We are committed to operating with the highest level of integrity. Every pound we raise is accounted for and goes directly back into our service projects.</p>
+                        </li>
+                        <li>
+                            <h4>Fellowship and Fun</h4>
+                            <p>While our work is serious, we believe in the power of friendship and teamwork. Being a Lion is not just about service, but also about building lasting relationships and enjoying our time together.</p>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="president-message">
+                    <img src="https://via.placeholder.com/150?text=President's+Photo" alt="President's Photo" class="president-photo">
+                    <h3>A Message from the President?</h3>
+                    <p>"?????"</p>
+                    <p class="signature">- Name?</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Lowestoft Lions Club. All Rights Reserved.</p>
+            <p>Part of Lions Clubs International: We Serve!</p>
+            <p>Email: <a href="mailto:contact@lowestoftlions.org.uk" style="color: var(--lions-yellow); text-decoration: none;">contact@lowestoftlions.org.uk</a></p>
+            
+            <div class="social-icons">
+                <a href="https://www.facebook.com/lowestoftlions" target="_blank" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="https://twitter.com/lowestoftlions" target="_blank" aria-label="X"><i class="fab fa-twitter"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const menuToggle = document.querySelector('.menu-toggle');
+            const navMenu = document.querySelector('.nav-menu');
+
+            if (menuToggle && navMenu) {
+                menuToggle.addEventListener('click', () => {
+                    navMenu.classList.toggle('active');
+                    menuToggle.innerHTML = navMenu.classList.contains('active') ? '&times;' : '&#9776;';
+                });
+
+                navMenu.querySelectorAll('a').forEach(link => {
+                    link.addEventListener('click', () => {
+                        if (navMenu.classList.contains('active')) {
+                            navMenu.classList.remove('active');
+                            menuToggle.innerHTML = '&#9776;';
+                        }
+                    });
+                });
+            }
+        });
+    </script>
+</body>
+</html>

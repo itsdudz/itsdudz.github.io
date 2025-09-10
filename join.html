@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lowestoft Lions Club - How to Join</title>
+    <link rel="shortcut icon" href="https://www.lionsclubs.org/resources/favicon/favicon-96x96.png" type="image/x-icon">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <style>
+        /* --- General & Shared Styles (Copied from index.html) --- */
+        :root {
+            --lions-blue: #000000;
+            --lions-yellow: #ffc107;
+            --lions-darkblue: #0056b3;
+            --text-color-dark: #343a40;
+            --text-color-light: #f8f9fa;
+            --light-bg: #e9ecef;
+            --white: #fff;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            color: var(--text-color-dark);
+            background-color: var(--white);
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1.5em 0;
+        }
+
+        /* Header & Navigation */
+        .main-header {
+            background-color: transparent;
+            padding: 10px 0;
+            position: absolute;
+            width: 100%;
+            top: 0;
+            left: 0;
+            z-index: 100;
+        }
+
+        .main-header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-img {
+            height: 80px;
+            width: auto;
+            display: block;
+        }
+
+        .nav-menu {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: none;
+            position: absolute;
+            top: 100px;
+            left: 0;
+            width: 100%;
+            background-color: var(--lions-darkblue);
+            text-align: center;
+            z-index: 1000;
+        }
+
+        .nav-menu.active {
+            display: block;
+        }
+
+        .nav-menu li a {
+            display: block;
+            padding: 1em;
+            text-decoration: none;
+            color: var(--text-color-light);
+            font-size: 1.1em;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            transition: background-color 0.3s ease;
+        }
+
+        .nav-menu li a:hover {
+            background-color: rgba(255,255,255,0.2);
+        }
+
+        .menu-toggle {
+            display: block;
+            font-size: 2em;
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--white);
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+        }
+
+        /* Hero Section */
+        .hero-section {
+            text-align: center;
+            padding: 12em 1em 6em;
+            background: url('images/header.png') no-repeat center center/cover;
+            color: var(--text-color-light);
+            text-shadow: 2px 2px 6px rgba(0,0,0,0.7);
+            position: relative;
+            min-height: 250px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.4);
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+        }
+
+        .hero-content h1 {
+            font-size: 2.8em;
+            margin-bottom: 0.5em;
+            color: var(--lions-yellow);
+        }
+
+        /* General Sections */
+        section {
+            padding: 3.5em 0;
+        }
+
+        h2 {
+            font-size: 2.4em;
+            text-align: center;
+            margin-bottom: 1em;
+            color: var(--lions-darkblue);
+        }
+
+        p {
+            margin-bottom: 1em;
+            font-size: 1.1em;
+            line-height: 1.7;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            padding: 1em 2.5em;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: bold;
+            font-size: 1.1em;
+            background-color: var(--lions-yellow);
+            color: var(--lions-blue);
+            transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .cta-button:hover {
+            background-color: #e6b000;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--lions-darkblue);
+            color: var(--text-color-light);
+            text-align: center;
+            padding: 2.5em 1em;
+            font-size: 0.9em;
+        }
+
+        footer p {
+            margin: 0.5em 0;
+        }
+        
+        .social-icons {
+            margin-top: 1.5em;
+            font-size: 1.8em;
+        }
+
+        .social-icons a {
+            color: var(--white);
+            margin: 0 0.5em;
+            transition: color 0.3s ease, transform 0.2s ease;
+        }
+
+        .social-icons a:hover {
+            color: var(--lions-yellow);
+            transform: scale(1.1);
+        }
+
+        /* --- New Join Page Styles --- */
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2em;
+            margin-top: 2em;
+            text-align: center;
+        }
+        
+        .benefit-card {
+            background-color: var(--light-bg);
+            padding: 2em;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease;
+        }
+
+        .benefit-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .benefit-card i {
+            font-size: 3em;
+            color: var(--lions-darkblue);
+            margin-bottom: 0.5em;
+        }
+        
+        .benefit-card h3 {
+            color: var(--lions-blue);
+            font-size: 1.5em;
+            margin-top: 0.5em;
+        }
+
+        .join-steps {
+            list-style: none;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 2em;
+        }
+
+        .join-steps li {
+            position: relative;
+            background-color: var(--white);
+            padding: 1.5em;
+            border-left: 5px solid var(--lions-yellow);
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        /* The `::before` pseudo-element that created the numbers has been removed */
+
+        /* Tablet & Desktop Styles */
+        @media (min-width: 768px) {
+            .main-header {
+                background-color: transparent;
+                position: absolute;
+                box-shadow: none;
+            }
+
+            .main-header .container {
+                justify-content: flex-start;
+            }
+            
+            .logo-img {
+                margin-right: 3em;
+            }
+
+            .nav-menu {
+                display: flex;
+                position: static;
+                width: auto;
+                background-color: transparent;
+            }
+
+            .nav-menu li a {
+                padding: 0.7em 1.4em;
+                border-bottom: none;
+                color: var(--text-color-light);
+                font-size: 1em;
+                background-color: transparent;
+                border-radius: 5px;
+            }
+
+            .nav-menu li a:hover {
+                background-color: rgba(255,255,255,0.15);
+            }
+
+            .menu-toggle {
+                display: none;
+            }
+            
+            .hero-content h1 {
+                font-size: 4em;
+            }
+
+            .benefits-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .join-steps {
+                flex-direction: row;
+                text-align: center;
+            }
+
+            .join-steps li {
+                flex: 1;
+            }
+        }
+        
+        @media (min-width: 1024px) {
+            .benefits-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <img src="images/lowestoft-lions-logo.png" alt="Lowestoft Lions Club Logo" class="logo-img">
+            </a>
+            <nav class="main-nav">
+                <button class="menu-toggle" aria-label="Toggle navigation">&#9776;</button>
+                <ul class="nav-menu">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="events.html">Events</a></li>
+                    <li><a href="join.html">How to Join</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero-section">
+            <div class="hero-content">
+                <h1>Join the Lowestoft Lions</h1>
+            </div>
+        </section>
+
+        <section class="join-intro-section" style="background-color: var(--light-bg);">
+            <div class="container" style="text-align: center;">
+                <h2>Be the Change You Want to See</h2>
+                <p style="max-width: 800px; margin: 0 auto 2em;">Becoming a member of the Lowestoft Lions Club is a unique opportunity to make a tangible impact on our community while building lasting friendships and developing new skills. We invite you to be part of something bigger than yourself and help us continue our mission of service.</p>
+                <a href="contact.html" class="cta-button">Get in Touch Today</a>
+            </div>
+        </section>
+
+        <section class="benefits-section">
+            <div class="container">
+                <h2>Why Join Us?</h2>
+                <div class="benefits-grid">
+                    <div class="benefit-card">
+                        <i class="fas fa-hand-holding-heart"></i>
+                        <h3>Make a Difference</h3>
+                        <p>Contribute to meaningful projects that directly benefit your local community.</p>
+                    </div>
+                    <div class="benefit-card">
+                        <i class="fas fa-users"></i>
+                        <h3>Build Friendships</h3>
+                        <p>Connect with a diverse and welcoming group of people who share a passion for service.</p>
+                    </div>
+                    <div class="benefit-card">
+                        <i class="fas fa-chart-line"></i>
+                        <h3>Personal Growth</h3>
+                        <p>Develop leadership, organizational, and communication skills in a supportive environment.</p>
+                    </div>
+                    <div class="benefit-card">
+                        <i class="fas fa-smile"></i>
+                        <h3>Have Fun</h3>
+                        <p>Enjoy social events, fellowship, and a sense of shared purpose with your fellow Lions.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="join-process-section" style="background-color: var(--light-bg);">
+            <div class="container">
+                <h2>How to Become a Lion</h2>
+                <ul class="join-steps">
+                    <li>
+                        <h3>Step 1: Contact Us</h3>
+                        <p>Reach out to us via our contact form or by email. We'd love to hear from you and answer any questions you have.</p>
+                        <a href="contact.html" class="card-link">Contact Us &rarr;</a>
+                    </li>
+                    <li>
+                        <h3>Step 2: Come to a Meeting</h3>
+                        <p>We invite you to attend a few of our meetings or social events to get to know us and see what we're all about.</p>
+                    </li>
+                    <li>
+                        <h3>Step 3: Become a Member</h3>
+                        <p>If you feel the Lowestoft Lions is the right fit for you, we'll guide you through the simple membership process.</p>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Lowestoft Lions Club. All Rights Reserved.</p>
+            <p>Part of Lions Clubs International: We Serve!</p>
+            <p>Email: <a href="mailto:contact@lowestoftlions.org.uk" style="color: var(--lions-yellow); text-decoration: none;">contact@lowestoftlions.org.uk</a></p>
+            
+            <div class="social-icons">
+                <a href="https://www.facebook.com/lowestoftlions" target="_blank" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="https://twitter.com/lowestoftlions" target="_blank" aria-label="X"><i class="fab fa-twitter"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const menuToggle = document.querySelector('.menu-toggle');
+            const navMenu = document.querySelector('.nav-menu');
+
+            if (menuToggle && navMenu) {
+                menuToggle.addEventListener('click', () => {
+                    navMenu.classList.toggle('active');
+                    menuToggle.innerHTML = navMenu.classList.contains('active') ? '&times;' : '&#9776;';
+                });
+
+                navMenu.querySelectorAll('a').forEach(link => {
+                    link.addEventListener('click', () => {
+                        if (navMenu.classList.contains('active')) {
+                            navMenu.classList.remove('active');
+                            menuToggle.innerHTML = '&#9776;';
+                        }
+                    });
+                });
+            }
+        });
+    </script>
+</body>
+</html>
